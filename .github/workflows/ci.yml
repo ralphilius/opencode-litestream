@@ -15,7 +15,9 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        os: [ubuntu-latest, macos-latest]
+        # macos-15-intel avoids long queue times on the arm64 macos-latest pool.
+        # Apple Silicon is covered by local development runs and real-binary tests.
+        os: [ubuntu-latest, macos-15-intel]
         node: [22, 24]
     steps:
       - uses: actions/checkout@v4
