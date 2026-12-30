@@ -103,6 +103,7 @@ test("stale lock is replaced and supervised Litestream starts", async () => {
   const lease = acquireSupervisor(fixture.options())
   try {
     await waitFor(() => readLines(path.join(fixture.stateDir, "launches")).length === 1, { label: "fake Litestream to start" })
+    await waitFor(() => lease.supervisor.snapshot().state === "running", { label: "running state" })
     const snapshot = lease.supervisor.snapshot()
     assert.equal(snapshot.state, "running")
     assert.equal(typeof snapshot.pid, "number")
