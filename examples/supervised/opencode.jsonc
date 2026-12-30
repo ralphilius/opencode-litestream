@@ -1,0 +1,15 @@
+{
+  "$schema": "https://opencode.ai/config.json",
+  "plugins": [
+    {
+      "package": "github:ralphilius/opencode-litestream#v0.1.0",
+      "options": {
+        "mode": "supervised",
+        "config": "~/.config/opencode/litestream/litestream.yml",
+        "binary": "~/.local/bin/litestream",
+        "socket": "~/.local/state/opencode-litestream/litestream.sock",
+        "envFile": "~/.config/opencode/litestream/env"
+      }
+    }
+  ]
+}

@@ -1,0 +1,43 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<!--
+  macOS LaunchAgent template for Litestream.
+  Replace YOUR_USERNAME with your macOS user name, then install at:
+    ~/Library/LaunchAgents/local.opencode-litestream.plist
+  See docs/external-mode.md before loading it.
+-->
+<plist version="1.0">
+<dict>
+  <key>Label</key>
+  <string>local.opencode-litestream</string>
+
+  <key>ProgramArguments</key>
+  <array>
+    <string>/bin/sh</string>
+    <string>/Users/YOUR_USERNAME/.config/opencode/litestream/litestream-wrapper.sh</string>
+  </array>
+
+  <key>EnvironmentVariables</key>
+  <dict>
+    <key>HOME</key>
+    <string>/Users/YOUR_USERNAME</string>
+  </dict>
+
+  <key>RunAtLoad</key>
+  <true/>
+  <key>KeepAlive</key>
+  <true/>
+  <key>ProcessType</key>
+  <string>Background</string>
+  <key>ThrottleInterval</key>
+  <integer>10</integer>
+  <!-- launchd parses Umask as a decimal integer; 63 decimal is 077 octal. -->
+  <key>Umask</key>
+  <integer>63</integer>
+
+  <key>StandardOutPath</key>
+  <string>/Users/YOUR_USERNAME/.local/state/opencode-litestream/litestream.log</string>
+  <key>StandardErrorPath</key>
+  <string>/Users/YOUR_USERNAME/.local/state/opencode-litestream/litestream.log</string>
+</dict>
+</plist>

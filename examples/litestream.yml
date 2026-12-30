@@ -1,0 +1,28 @@
+# Example Litestream v0.5.x configuration for OpenCode.
+#
+# Copy to ~/.config/opencode/litestream/litestream.yml and adjust the bucket,
+# account ID, and paths. Credentials are read from the environment; see
+# examples/env.example. Do not put credentials directly in this file.
+
+socket:
+  enabled: true
+  path: ${HOME}/.local/state/opencode-litestream/litestream.sock
+  permissions: 0600
+
+dbs:
+  - path: ${HOME}/.local/share/opencode/opencode.db
+    replica:
+      type: s3
+      bucket: ${R2_BUCKET}
+      path: opencode.db
+      endpoint: ${R2_ACCOUNT_ID}.r2.cloudflarestorage.com
+      region: auto
+      access-key-id: ${R2_ACCESS_KEY_ID}
+      secret-access-key: ${R2_SECRET_ACCESS_KEY}
+      # For Amazon S3, replace the R2 fields above with the bucket and region:
+      # type: s3
+      # bucket: your-private-bucket
+      # path: opencode.db
+      # region: us-east-1
+      # and provide AWS_ACCESS_KEY_ID / AWS_SECRET_ACCESS_KEY or use the
+      # normal AWS credential chain.
